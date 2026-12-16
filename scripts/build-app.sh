@@ -16,6 +16,7 @@ APP="build/DeployHub.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/Frameworks"
 cp "$BIN_DIR/DeployHub" "$APP/Contents/MacOS/DeployHub"
+cp scripts/icon/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 ditto "$BIN_DIR/Sparkle.framework" "$APP/Contents/Frameworks/Sparkle.framework"
 install_name_tool -add_rpath "@executable_path/../Frameworks" "$APP/Contents/MacOS/DeployHub" 2>/dev/null || true
 
@@ -28,6 +29,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <key>CFBundleDisplayName</key><string>DeployHub</string>
     <key>CFBundleIdentifier</key><string>com.deployhub.app</string>
     <key>CFBundleExecutable</key><string>DeployHub</string>
+    <key>CFBundleIconFile</key><string>AppIcon</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>${VERSION}</string>
     <key>CFBundleVersion</key><string>${BUILD_NUM}</string>
