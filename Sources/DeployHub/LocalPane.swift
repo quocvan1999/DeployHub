@@ -18,6 +18,8 @@ final class LocalBrowser {
     let root: URL = FileManager.default.homeDirectoryForCurrentUser.standardizedFileURL
     /// Mục con của từng thư mục. Không theo dõi, khung AppKit tự đọc khi cần.
     @ObservationIgnored private var cache: [String: [LocalEntry]] = [:]
+    /// Chỉ mục theo đường dẫn để tra một mục trong O(1), không quét lại cả thư mục.
+    @ObservationIgnored private var byPath: [String: LocalEntry] = [:]
     /// Thư mục vừa đổi, khung cần nạp lại.
     @ObservationIgnored private var dirty: Set<String> = []
     /// Đường dẫn vừa gõ: các thư mục cha cần mở và mục cần chọn.
@@ -52,7 +54,8 @@ final class LocalBrowser {
 
     func entry(at path: String) -> LocalEntry? {
         let parent = (path as NSString).deletingLastPathComponent
-        return children(of: parent).first { $0.url.path == path }
+        _ = children(of: parent)
+        return byPath[path]
     }
 
     /// Thả tệp vào thư mục đích, như Finder: thả lại đúng chỗ cũ thì không làm gì,
@@ -209,6 +212,9 @@ final class LocalBrowser {
     }
 
     private func invalidate(_ path: String) {
+        for entry in cache[path] ?? [] {
+            byPath[entry.url.path] = nil
+        }
         cache[path] = nil
         dirty.insert(path)
     }
@@ -221,7 +227,7 @@ final class LocalBrowser {
                 includingPropertiesForKeys: Array(keys),
                 options: [.skipsHiddenFiles]
             )
-            cache[path] = try urls.map { url in
+            let list = try urls.map { url in
                 let values = try url.resourceValues(forKeys: keys)
                 return LocalEntry(
                     url: url.standardizedFileURL,
@@ -230,6 +236,10 @@ final class LocalBrowser {
                 )
             }
             .sorted { ($0.isDirectory ? 0 : 1, $0.name.lowercased()) < ($1.isDirectory ? 0 : 1, $1.name.lowercased()) }
+            cache[path] = list
+            for entry in list {
+                byPath[entry.url.path] = entry
+            }
         } catch {
             cache[path] = []
             errorMessage = error.localizedDescription

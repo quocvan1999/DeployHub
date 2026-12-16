@@ -146,6 +146,8 @@ final class RemoteCoordinator: NSObject, NSOutlineViewDataSource, NSOutlineViewD
     /// Đang khôi phục trạng thái mở, bỏ qua các sự kiện mở/đóng do chính mình gây ra.
     private var restoring = false
     private var menuActions: [MenuAction] = []
+    /// Ảnh chụp dữ liệu đã vẽ lần cuối, để bỏ qua việc tải lại khi không có gì đổi.
+    private var lastSignature: [String] = []
 
     private let nameId = NSUserInterfaceItemIdentifier("name")
     private let sizeId = NSUserInterfaceItemIdentifier("size")
@@ -156,6 +158,11 @@ final class RemoteCoordinator: NSObject, NSOutlineViewDataSource, NSOutlineViewD
         config = new
         guard let outline else { return }
         index(new.rows)
+        let signature = new.rows.map {
+            "\($0.id)|\($0.status)|\($0.isOpen)|\($0.title)|\($0.entry?.size ?? 0)|\($0.entry?.mtime ?? "")"
+        }
+        if signature == lastSignature { return }
+        lastSignature = signature
         let selected = selectedIds()
         restoring = true
         outline.reloadData()
