@@ -2,7 +2,8 @@
 # Tạo bản phát hành: đóng gói zip, ký EdDSA và cập nhật appcast.xml ở thư mục gốc repo.
 # Cách dùng: scripts/release.sh 0.1.1 2
 #   $1 = số phiên bản, $2 = số build (tăng dần mỗi bản).
-# Sau đó bạn tự đưa zip lên GitHub Release và commit appcast.xml.
+# Tạo thêm bộ cài DMG và PKG trong build/installers.
+# Sau đó bạn tự đưa zip và bộ cài lên GitHub Release, rồi commit appcast.xml.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -22,4 +23,5 @@ ditto -c -k --sequesterRsrc --keepParent build/DeployHub.app "$ZIP"
 # generate_appcast đọc khoá riêng trong Keychain, ký zip và ghi appcast.xml.
 "$GEN" "$RELEASES" --download-url-prefix "https://github.com/quocvan1999/DeployHub/releases/download/v$VERSION/"
 cp "$RELEASES/appcast.xml" appcast.xml
+./scripts/make-installers.sh "$VERSION"
 echo "Đã tạo $ZIP và cập nhật appcast.xml (v$VERSION, build $BUILD_NUM)"
