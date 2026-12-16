@@ -1,0 +1,15 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>DeployHub</title>
+        <item>
+            <title>0.1.1</title>
+            <pubDate>Wed, 16 Dec 2026 13:46:30 +0700</pubDate>
+            <sparkle:version>2</sparkle:version>
+            <sparkle:shortVersionString>0.1.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/quocvan1999/DeployHub/releases/download/v0.1.1/DeployHub-0.1.1.zip" length="1527736" type="application/octet-stream" sparkle:edSignature="xLa+dhU3vzyU68LZfKrfa2fdILZa5Im9DORhsc+UJGu7AeBzjiN96zAtRj5SzC9vxEDnNIZ1NdSHB4jM0ScNAQ=="/>
+        </item>
+    </channel>
+</rss>

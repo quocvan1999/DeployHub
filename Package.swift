@@ -4,8 +4,15 @@ import PackageDescription
 let package = Package(
     name: "DeployHub",
     platforms: [.macOS(.v26)],
+    dependencies: [
+        .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.6.0"),
+    ],
     targets: [
-        .executableTarget(name: "DeployHub", path: "Sources/DeployHub"),
+        .executableTarget(
+            name: "DeployHub",
+            dependencies: [.product(name: "Sparkle", package: "Sparkle")],
+            path: "Sources/DeployHub"
+        ),
         .testTarget(name: "DeployHubTests", dependencies: ["DeployHub"], path: "Tests/DeployHubTests"),
     ]
 )

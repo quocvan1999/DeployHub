@@ -1,9 +1,12 @@
+import Sparkle
 import SwiftUI
 
 @main
 struct DeployHubApp: App {
     @State private var store = ConnectionStore()
     @State private var browser = RemoteBrowser()
+    /// Cập nhật tự động qua Sparkle: kiểm tra appcast, tải và cài bản mới.
+    private let updater = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil, userDriverDelegate: nil)
 
     var body: some Scene {
         WindowGroup {
@@ -18,6 +21,11 @@ struct DeployHubApp: App {
         .restorationBehavior(.disabled)
         .commands {
             SidebarCommands()
+            CommandGroup(after: .appInfo) {
+                Button("Kiểm tra cập nhật…") {
+                    updater.checkForUpdates(nil)
+                }
+            }
         }
     }
 }
