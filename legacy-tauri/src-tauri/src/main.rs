@@ -1,0 +1,6 @@
+// Tắt cửa sổ console phụ trên Windows ở bản release.
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
+fn main() {
+    deployhub_lib::run();
+}

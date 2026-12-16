@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeployHub</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="side-head" data-tauri-drag-region>
+          <span class="side-title">Thư mục</span>
+          <button id="add" class="icon-btn" title="Tạo thư mục kết nối">
+            <svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <ul id="list"></ul>
+      </aside>
+      <main id="main"></main>
+    </div>
+
+    <dialog id="form-dialog">
+      <form id="form" method="dialog">
+        <h2 id="form-title">Tạo thư mục kết nối</h2>
+        <label>
+          <span>Tên thư mục</span>
+          <input id="f-name" type="text" placeholder="viags-center-dev" autocomplete="off" />
+        </label>
+        <label id="f-file-row">
+          <span>Publish profile</span>
+          <input id="f-file" type="file" accept=".PublishSettings,.publishsettings,.xml" />
+        </label>
+        <p id="f-error" class="error"></p>
+        <div class="buttons">
+          <button type="button" id="f-cancel">Huỷ</button>
+          <button type="submit" class="primary" id="f-submit">Lưu</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="confirm-dialog">
+      <form method="dialog">
+        <h2>Xoá thư mục kết nối?</h2>
+        <p id="c-text" class="desc"></p>
+        <div class="buttons">
+          <button value="cancel">Huỷ</button>
+          <button value="ok" class="danger-solid" id="c-ok">Xoá</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="main.js" type="module"></script>
+  </body>
+</html>

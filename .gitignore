@@ -1,0 +1,8 @@
+.build/
+build/
+data/
+secrets/
+*.PublishSettings
+.DS_Store
+node_modules/
+legacy-tauri/node_modules/
