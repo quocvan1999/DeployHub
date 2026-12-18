@@ -77,7 +77,9 @@ enum KuduVFS {
     }
 
     static func delete(host: String, credentials: Credentials, path: String, isDirectory: Bool) async throws {
-        guard let url = url(host: host, path: path, directory: isDirectory) else { throw KuduError.http(0) }
+        guard var url = url(host: host, path: path, directory: isDirectory) else { throw KuduError.http(0) }
+        // Kudu chỉ xoá thư mục không rỗng khi có recursive=true.
+        if isDirectory { url.append(queryItems: [URLQueryItem(name: "recursive", value: "true")]) }
         _ = try await send("DELETE", url, credentials: credentials)
     }
 }

@@ -73,11 +73,12 @@ final class SidebarTree {
     }
 
     /// Mục đã có trên server (để biết là tạo mới hay ghi đè khi tải lên).
-    func contains(_ connectionId: String, _ path: String) -> Bool {
+    /// Mục có trên server không; nil nếu thư mục cha chưa được tải nên chưa biết.
+    func contains(_ connectionId: String, _ path: String) -> Bool? {
         let parts = path.split(separator: "/")
         let name = parts.last.map(String.init) ?? ""
         let parent = parts.dropLast().joined(separator: "/")
-        return (cache[key(connectionId, parent)] ?? []).contains { $0.name == name }
+        return cache[key(connectionId, parent)]?.contains { $0.name == name }
     }
 
     /// Mở các thư mục tổ chức cha để kết nối đang chọn hiện trong cây.
@@ -157,6 +158,9 @@ final class SidebarTree {
             case .upload(let data):
                 isFolder = false
                 size = data.count
+            case .uploadFile(_, let fileSize):
+                isFolder = false
+                size = fileSize
             case .delete:
                 continue
             }
@@ -202,7 +206,7 @@ final class SidebarTree {
         switch change.kind {
         case .delete: return .deleted
         case .folder: return .added
-        case .upload: return change.existsRemotely ? .modified : .added
+        case .upload, .uploadFile: return change.existsRemotely ? .modified : .added
         }
     }
 

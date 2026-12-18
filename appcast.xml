@@ -3,13 +3,13 @@
     <channel>
         <title>DeployHub</title>
         <item>
-            <title>0.1.6</title>
-            <pubDate>Wed, 16 Dec 2026 14:27:43 +0700</pubDate>
-            <sparkle:version>7</sparkle:version>
-            <sparkle:shortVersionString>0.1.6</sparkle:shortVersionString>
+            <title>0.1.7</title>
+            <pubDate>Fri, 18 Dec 2026 10:59:11 +0700</pubDate>
+            <sparkle:version>8</sparkle:version>
+            <sparkle:shortVersionString>0.1.7</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/quocvan1999/DeployHub/releases/download/v0.1.6/DeployHub-0.1.6.zip" length="1779360" type="application/octet-stream" sparkle:edSignature="Ji2Qv9bWfPmDghfArl683iN3eK0wqR6tAfc5NJGMfEej9gphynS/k8qLElpGc+TlDQsU6GVlxi6PgnX5CvzxBg=="/>
+            <enclosure url="https://github.com/quocvan1999/DeployHub/releases/download/v0.1.7/DeployHub-0.1.7.zip" length="1801807" type="application/octet-stream" sparkle:edSignature="wO84jqjSojfW/0czP8lTo9EH4U5AqGgTdXTUvLcBKbEYNxvJQNsUMjPLQgge0SleZJhxThWfBh7NMF2SAQ4yBA=="/>
         </item>
     </channel>
 </rss>

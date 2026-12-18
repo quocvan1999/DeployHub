@@ -2,7 +2,8 @@ import Foundation
 
 /// Thay đổi trên App Service đang chờ đồng bộ.
 enum PendingKind: Equatable {
-    case upload(Data)            // tệp mới hoặc ghi đè
+    case upload(Data)            // tệp mới hoặc ghi đè (nội dung sửa trong app)
+    case uploadFile(URL, size: Int) // tệp cục bộ, chỉ đọc nội dung lúc đồng bộ
     case folder                  // thư mục mới
     case delete(isDirectory: Bool)
 }

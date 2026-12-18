@@ -132,10 +132,12 @@ struct ConnectionDetailView: View {
                         Label("Huỷ thay đổi", systemImage: "arrow.uturn.backward")
                     }
                     .help("Bỏ toàn bộ thay đổi chưa đồng bộ")
+                    .disabled(browser.syncing.contains(connection.id))
                     Button { confirmSync = true } label: {
                         Label("Đồng bộ (\(browser.pendingCount(for: connection.id)))", systemImage: "arrow.up.circle")
                     }
                     .help("Đưa thay đổi lên App Service")
+                    .disabled(browser.syncing.contains(connection.id))
                 }
             }
             ToolbarItem {
@@ -192,9 +194,12 @@ struct ConnectionDetailView: View {
         Task {
             do {
                 let data: Data
-                if case .upload(let staged)? = browser.pending[entry.id]?.kind {
+                switch browser.pending[entry.id]?.kind {
+                case .upload(let staged)?:
                     data = staged
-                } else {
+                case .uploadFile(let url, _)?:
+                    data = try Data(contentsOf: url)
+                default:
                     let credentials = try store.credentials(for: entry.connectionId)
                     data = try await KuduVFS.download(host: entry.host, credentials: credentials, path: entry.path)
                 }
